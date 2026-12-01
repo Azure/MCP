@@ -30,17 +30,27 @@ We are actively looking for partners to expand Azure's remote MCP server ecosyst
 
 Add your server's JSON file to [`partners/servers`](partners/servers). All partner submissions are validated against [`partners/server-schema.json`](partners/server-schema.json).
 
-`authSchemas` accepts `OAuth2`, `UserEntraToken`, `AgentOnBehalfOfUser`, `ManagedIdentity`, `AgentIdentity`, and `ClientCredential`. Include only the methods your server supports.
+`authSchemas` accepts `OAuth2`, `UserEntraToken`, `AgentOnBehalfOfUser`, `ManagedIdentity`, `AgentIdentity`, and `OAuth2ClientCredentials`. Include only the methods your server supports.
 
-To declare client credentials authentication, add this field to your server submission:
+For client credentials authentication, declare `OAuth2ClientCredentials` in `authSchemas` and add the OAuth 2.0 flow details under `securitySchemes`:
 
 ```json
 {
-  "authSchemas": ["ClientCredential"]
+  "authSchemas": ["OAuth2ClientCredentials"],
+  "securitySchemes": {
+    "oauth": {
+      "type": "oauth2",
+      "description": "OAuth 2.0 client credentials flow.",
+      "flows": ["clientCredentials"],
+      "authorizationUrl": "https://example.com/oauth/authorize",
+      "tokenUrl": "https://example.com/oauth/token",
+      "scopes": ["example.read"]
+    }
+  }
 }
 ```
 
-The `ClientCredential` value is case-sensitive. No `securitySchemes` entry, authorization URL, token URL, or scopes are required for this declaration.
+The `OAuth2ClientCredentials` value is case-sensitive. For OAuth 2.0 schemes, the schema requires `flows`, `tokenUrl`, and `scopes`; `authorizationUrl` is optional.
 
 ## 3. Integration with Azure AI Gateway (Azure API Management)
 

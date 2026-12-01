@@ -374,7 +374,7 @@
           "AgentOnBehalfOfUser",
           "ManagedIdentity",
           "AgentIdentity",
-          "ClientCredential"
+          "OAuth2ClientCredentials"
         ]
       }
     },
