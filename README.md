@@ -42,7 +42,6 @@ For client credentials authentication, declare `OAuth2ClientCredentials` in `aut
       "type": "oauth2",
       "description": "OAuth 2.0 client credentials flow.",
       "flows": ["clientCredentials"],
-      "authorizationUrl": "https://example.com/oauth/authorize",
       "tokenUrl": "https://example.com/oauth/token",
       "scopes": ["example.read"]
     }
@@ -50,7 +49,7 @@ For client credentials authentication, declare `OAuth2ClientCredentials` in `aut
 }
 ```
 
-The `OAuth2ClientCredentials` value is case-sensitive. For OAuth 2.0 schemes, the schema requires `flows`, `tokenUrl`, and `scopes`; `authorizationUrl` is optional.
+The `OAuth2ClientCredentials` value is case-sensitive. Its OAuth 2.0 security scheme must include `clientCredentials` in `flows`, a `tokenUrl`, and `scopes` (which may be empty). The token URL and scopes describe the provider configuration; the customer supplies the client ID and client secret when creating the connection. `authorizationUrl` and `refreshUrl` do not apply to this flow.
 
 ## 3. Integration with Azure AI Gateway (Azure API Management)
 
