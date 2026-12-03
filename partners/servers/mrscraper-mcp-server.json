@@ -1,0 +1,75 @@
+{
+  "name": "mrscraper-mcp",
+  "title": "MrScraper MCP",
+  "summary": "Retrieve web pages as HTML, Markdown, screenshots, brand data, or structured JSON, search the web, and check MrScraper account usage.",
+  "description": "MrScraper MCP gives AI agents live web data through MrScraper's hosted scraping service with seven tools. scrapeHtml and scrapeMarkdown retrieve a public page as raw HTML or clean Markdown, with optional browser rendering, selector waits, country targeting, retry and token limits, and cookies for pages behind the user's login. getScreenshot captures a PNG of the full page, the first viewport, or a custom viewport. scrapeJson extracts structured JSON from a page with a natural-language prompt, and scrapeBrand returns a site's colors, typography, logos, and social links. webSearch searches the web and returns ranked results with titles, URLs, descriptions, and sources. status returns the raw account status, including token usage. The hosted server uses Streamable HTTP and accepts a MrScraper API key as a bearer token or OAuth 2.1 sign-in. HTML, Markdown, screenshot, and JSON results are saved to the user's MrScraper dashboard, and scraping and search use the account's tokens.",
+  "kind": "mcp",
+  "vendor": "Partner",
+  "license": {
+    "name": "MIT",
+    "url": "https://github.com/mrscraper-com/mrscraper-mcp/blob/main/LICENSE"
+  },
+  "icon": "https://raw.githubusercontent.com/mrscraper-com/mrscraper-claude-plugin/main/plugins/mrscraper/assets/mrscraper-plugin-logo.png",
+  "externalDocumentation": {
+    "title": "MrScraper MCP docs",
+    "url": "https://docs.mrscraper.com/docs/getting-started/mcp-server"
+  },
+  "repository": {
+    "url": "https://github.com/mrscraper-com/mrscraper-mcp",
+    "source": "github"
+  },
+  "remote": "https://mcp.mrscraper.com/mcp",
+  "remoteType": "streamable-http",
+  "supportContactInfo": {
+    "name": "MrScraper Support",
+    "email": "support@mrscraper.com"
+  },
+  "visibility": "true",
+  "categories": "Web",
+  "tags": ["web-scraping", "web-search", "markdown", "screenshots", "data-extraction", "serp", "mrscraper"],
+  "useCases": [
+    {
+      "name": "Page content for agents",
+      "description": "Retrieve a public URL as clean Markdown with scrapeMarkdown or raw HTML with scrapeHtml for agents to read, summarize, or extract from, with optional browser rendering for JavaScript-heavy pages, waits for a CSS selector, country targeting, and retry and token limits."
+    },
+    {
+      "name": "Page screenshots",
+      "description": "Capture a PNG screenshot of the full page, the first viewport, or a custom viewport size with getScreenshot, always rendered in a browser, so agents can check layout or visual content."
+    },
+    {
+      "name": "Structured data extraction",
+      "description": "Extract fields such as product names and prices as JSON with scrapeJson by describing the data shape in a natural-language prompt, optionally with a JSON schema."
+    },
+    {
+      "name": "Brand data",
+      "description": "Get a website's colors, typography, logos, and social links as JSON with scrapeBrand."
+    },
+    {
+      "name": "Web search",
+      "description": "Search the web with webSearch and get 10 to 100 ranked results with titles, URLs, descriptions, and sources, optionally from one country, to ground agent answers or find pages to retrieve."
+    },
+    {
+      "name": "Account usage",
+      "description": "Return the raw MrScraper account status with status, including the plan, token usage, and remaining tokens, so agents can budget scraping and search calls."
+    }
+  ],
+  "securitySchemes": {
+    "mrscraperBearerAuth": {
+      "type": "http",
+      "description": "Authenticate with MrScraper using your API key as a bearer token (Authorization: Bearer <key>). Create a key at https://app.mrscraper.com/api-tokens.",
+      "scheme": "bearer",
+      "bearerFormat": "MrScraper API key"
+    },
+    "mrscraperOAuth": {
+      "type": "oauth2",
+      "description": "OAuth 2.1 authorization code flow with PKCE (S256) for MCP clients that support dynamic client registration or client ID metadata documents. Users sign in with their MrScraper account.",
+      "flows": ["authorizationCode"],
+      "authorizationUrl": "https://api.app.mrscraper.com/oauth/authorize",
+      "tokenUrl": "https://api.app.mrscraper.com/oauth/token",
+      "refreshUrl": "https://api.app.mrscraper.com/oauth/token",
+      "scopes": ["scrape:read", "account:read", "offline_access"]
+    }
+  },
+  "versionName": "original",
+  "customProperties": { "x-ms-preview": false }
+}
