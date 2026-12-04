@@ -1,0 +1,77 @@
+{
+  "name": "equibles-mcp-server",
+  "title": "Equibles MCP Server",
+  "summary": "Sourced stock market data and research: quotes, prices, options, financial statements, filings, earnings calls, 13F and insider holdings.",
+  "description": "Equibles gives agents sourced stock market data on more than 32,000 stocks in 21 countries, so answers come from filings and market records instead of recall. It covers live US quotes, daily and intraday prices, 66 technical indicators, US option chains with greeks and implied volatility, reported financial statements, company KPIs, guidance, analyst estimates and valuation multiples. Full-text search spans more than 1.1 million filings and reports (10-K, 10-Q, 8-K, proxies, European and Asian annual reports) and returns the exact passage behind each number, alongside more than 130,000 earnings call transcripts. Ownership data includes 13F institutional holdings, fund portfolios, insider transactions, congressional trades and short interest, plus Federal Reserve economic series and CFTC positioning. Every figure is dated and cited to its source.",
+  "kind": "mcp",
+  "license": {
+    "name": "Equibles Terms of Service",
+    "url": "https://equibles.com/legal/terms"
+  },
+  "icon": "https://equibles.com/favicon/favicon/android-chrome-512x512.png",
+  "externalDocumentation": {
+    "title": "Connect Microsoft Foundry to Equibles",
+    "url": "https://equibles.com/docs/mcp/microsoft-foundry"
+  },
+  "useCases": [
+    {
+      "name": "Equity research with cited filings",
+      "description": "Search 10-K, 10-Q, 8-K and international annual reports in full text and quote the exact passage behind each figure, so research notes and agent answers can be checked against the source document."
+    },
+    {
+      "name": "Financial statements and valuation",
+      "description": "Pull reported income statements, balance sheets and cash flows, company KPIs, guidance, analyst estimates, valuation multiples, dividends and buybacks to build models and compare companies."
+    },
+    {
+      "name": "Earnings call analysis",
+      "description": "Read more than 130,000 earnings call transcripts with their analyst questions, tone and themes, and AI earnings briefs, to summarize a quarter or track what management said over time."
+    },
+    {
+      "name": "Institutional and insider ownership",
+      "description": "Track 13F holdings and fund portfolios, who bought and sold each quarter, insider transactions, congressional trades, activist stakes and short interest for any US stock."
+    },
+    {
+      "name": "Market data and options",
+      "description": "Get live US quotes, daily and intraday price history, 66 technical indicators, and US option chains with greeks, implied volatility and open interest, plus crypto and forex."
+    },
+    {
+      "name": "Screening and macro context",
+      "description": "Screen stocks on fundamentals and valuation, and add Federal Reserve economic series, the economic calendar and CFTC positioning for macro context."
+    }
+  ],
+  "tags": [
+    "finance",
+    "stocks",
+    "market-data",
+    "sec-filings",
+    "financial-statements",
+    "earnings-calls",
+    "13f",
+    "institutional-ownership",
+    "insider-trading",
+    "options",
+    "fundamentals",
+    "equity-research"
+  ],
+  "vendor": "Partner",
+  "categories": "Finance",
+  "versionName": "original",
+  "remote": "https://mcp.equibles.com/mcp",
+  "remoteType": "streamable-http",
+  "securitySchemes": {
+    "equiblesApiKey": {
+      "type": "http",
+      "description": "Equibles API key sent as a bearer token in the Authorization header. Create a free key (100 requests a day, no credit card) at https://equibles.com/dashboard/apikeys",
+      "scheme": "bearer",
+      "bearerFormat": "Equibles API key (eq_...)"
+    }
+  },
+  "supportContactInfo": {
+    "name": "Equibles Support",
+    "email": "support@equibles.com",
+    "url": "https://equibles.com/legal/contact"
+  },
+  "customProperties": {
+    "x-ms-preview": false
+  }
+}
