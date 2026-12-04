@@ -1,0 +1,77 @@
+{
+  "name": "kosa8-mcp-server",
+  "title": "kosa8",
+  "summary": "Run code, builds and tests in sealed microVM sandboxes on kosa8 Cloud: create, exec, files, previews, snapshots, forks and pull requests.",
+  "description": "kosa8 is Zero Trust cybersecurity infrastructure for AI agents. Its hosted MCP server lets an agent create sandboxes on kosa8 Cloud and work in them: run commands and long-running jobs, read and write files, open a port on an https preview URL, snapshot a sandbox and start copies or live forks from it, clone a connected GitHub repository and open a draft pull request with the changes, then sleep or delete the sandbox. Each sandbox is a microVM with its own kernel and disk; network rules are enforced on the host, outside the VM, secrets are referred to by name and kept out of the sandbox, and every action is written to the account's audit log. Requires a kosa8 account.",
+  "kind": "mcp",
+  "license": {
+    "name": "kosa8 Terms of Service",
+    "url": "https://kosa8.com/terms/"
+  },
+  "icon": "https://cdn.jsdelivr.net/gh/Azure/MCP/community/registry/icons/kosa8.svg",
+  "externalDocumentation": {
+    "title": "kosa8 Cloud MCP server",
+    "url": "https://docs.kosa8.com/guides/cloud-mcp/"
+  },
+  "remote": "https://api.kosa8.com/mcp",
+  "remoteType": "streamable-http",
+  "supportContactInfo": {
+    "name": "kosa8 support",
+    "email": "contact@kosa8.com",
+    "url": "https://docs.kosa8.com"
+  },
+  "visibility": "true",
+  "categories": "Security",
+  "useCases": [
+    {
+      "name": "Run untrusted or agent-written code",
+      "description": "Run code, package installs, builds and test suites in a sealed microVM instead of on the user's machine, with background jobs for long commands."
+    },
+    {
+      "name": "Change a repository and open a pull request",
+      "description": "Clone a connected GitHub repository into a sandbox, make and test the change there, and open a draft pull request with it."
+    },
+    {
+      "name": "Preview a running app",
+      "description": "Start a server in a sandbox and give one of its ports an https preview URL to show the user."
+    },
+    {
+      "name": "Fan out and evaluate",
+      "description": "Snapshot a prepared sandbox and start many copies or live forks from it for parallel jobs, evals and RL rollouts, then delete them."
+    }
+  ],
+  "tags": [
+    "sandbox",
+    "microvm",
+    "code-execution",
+    "security",
+    "zero-trust",
+    "agents"
+  ],
+  "vendor": "Partner",
+  "securitySchemes": {
+    "kosa8Oauth2": {
+      "type": "oauth2",
+      "description": "OAuth 2.1 authorization code with PKCE (S256) and dynamic client registration (https://api.kosa8.com/oauth/register). The user signs in with their kosa8 account.",
+      "flows": [
+        "authorizationCode"
+      ],
+      "authorizationUrl": "https://app.kosa8.com/oauth/authorize",
+      "tokenUrl": "https://api.kosa8.com/oauth/token",
+      "refreshUrl": "https://api.kosa8.com/oauth/token",
+      "scopes": [
+        "sandboxes:read",
+        "sandboxes:write"
+      ]
+    },
+    "kosa8ApiKey": {
+      "type": "http",
+      "description": "A kosa8 Cloud API key, created in the kosa8 app, sent as a bearer token.",
+      "scheme": "bearer"
+    }
+  },
+  "versionName": "original",
+  "customProperties": {
+    "x-ms-preview": false
+  }
+}
