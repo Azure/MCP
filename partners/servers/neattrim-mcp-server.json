@@ -1,0 +1,65 @@
+{
+  "name": "neattrim-mcp-server",
+  "title": "Neattrim MCP Server",
+  "summary": "Video, audio and image tools: trim, compress, convert, subtitle, transcribe, translate and clean up recordings.",
+  "description": "Neattrim gives AI agents video, audio and image tools: trim and compress video, convert formats, make GIFs, cut and boost audio, resize images, remove image backgrounds, generate and burn in subtitles, transcribe speech in 99 languages, translate subtitles, turn lectures into notes and cut long videos into vertical shorts. Jobs run on Neattrim's servers.",
+  "kind": "mcp",
+  "license": {
+    "name": "Neattrim Terms",
+    "url": "https://neattrim.com/terms"
+  },
+  "icon": "https://cdn.jsdelivr.net/gh/neattrim/mcp/logo/neattrim.svg",
+  "externalDocumentation": {
+    "title": "Neattrim MCP docs",
+    "url": "https://neattrim.com/docs/mcp"
+  },
+  "remote": "https://api.neattrim.com/mcp",
+  "supportContactInfo": {
+    "name": "Neattrim support",
+    "url": "https://neattrim.com/contact"
+  },
+  "visibility": "true",
+  "categories": "Media",
+  "useCases": [
+    {
+      "name": "Video processing",
+      "description": "Trim, compress, convert and reframe video files, make GIFs and cut long recordings into vertical shorts."
+    },
+    {
+      "name": "Subtitles and transcription",
+      "description": "Transcribe speech, generate and burn in subtitles and translate subtitle files into other languages."
+    },
+    {
+      "name": "Audio and image clean-up",
+      "description": "Cut and boost audio, prepare podcast episodes, resize and compress images and remove image backgrounds."
+    }
+  ],
+  "vendor": "Partner",
+  "authSchemas": [
+    "OAuth2"
+  ],
+  "securitySchemes": {
+    "neattrimOauth2": {
+      "type": "oauth2",
+      "description": "OAuth 2.1 (authorization code with PKCE) for delegated user authentication. Dynamic client registration at https://api.neattrim.com/v1/auth/oauth2/register.",
+      "authorizationUrl": "https://api.neattrim.com/v1/auth/oauth2/authorize",
+      "tokenUrl": "https://api.neattrim.com/v1/auth/oauth2/token",
+      "refreshUrl": "https://api.neattrim.com/v1/auth/oauth2/token",
+      "scopes": [
+        "media.process",
+        "files.read",
+        "files.write",
+        "library.read",
+        "account.read",
+        "offline_access"
+      ],
+      "flows": [
+        "authorizationCode"
+      ]
+    }
+  },
+  "versionName": "original",
+  "customProperties": {
+    "x-ms-preview": true
+  }
+}
