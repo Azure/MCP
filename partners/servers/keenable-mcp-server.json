@@ -2,7 +2,7 @@
   "name": "keenable-mcp-server",
   "title": "Keenable Web Search",
   "summary": "Web search and page content fetching for AI agents, with rate-limited access that requires no account or API key.",
-  "description": "Keenable Web Search gives AI agents search_web_pages for current web results and fetch_page_content for reading specific pages. search_web_pages takes a query with optional site, published_after and published_before (YYYY-MM-DD) and max_results (1-50) filters. fetch_page_content takes a URL and an optional extraction prompt. The hosted server uses Streamable HTTP. Anonymous access requires no Keenable account or API key and is rate limited. An optional X-API-Key header lifts the rate limits, and an optional X-Keenable-Title header identifies the calling app. Tool calls send queries, requested URLs and any supplied extraction prompts to Keenable. See the documentation for optional authentication.",
+  "description": "Keenable Web Search gives AI agents search_web_pages for current web results, fetch_page_content for reading specific pages and get_billing for prices. search_web_pages takes a query with optional site, published_after and published_before (YYYY-MM-DD) and max_results (1-50) filters. fetch_page_content takes up to 10 URLs (20 with an API key) and an optional extraction prompt. The hosted server uses Streamable HTTP and does not require OAuth. Anonymous access requires no Keenable account or API key and is rate limited. An optional X-API-Key header lifts the rate limits and adds monitor tools, and an optional X-Keenable-Title header identifies the calling app. Tool calls send queries, requested URLs and any supplied extraction prompts to Keenable. See the documentation for optional authentication.",
   "kind": "mcp",
   "license": {
     "name": "Keenable Terms of Service",
@@ -13,7 +13,7 @@
     "title": "Keenable MCP server docs",
     "url": "https://docs.keenable.ai/mcp-server"
   },
-  "remote": "https://api.keenable.ai/mcp",
+  "remote": "https://api.keenable.ai/mcp-public",
   "remoteType": "streamable-http",
   "useCases": [
     {
