@@ -1,0 +1,66 @@
+{
+  "name": "tapline-mcp-server",
+  "title": "Tapline MCP",
+  "summary": "Structured JSON from public platforms for AI agents: YouTube transcripts, Google Maps places and reviews, LinkedIn and Indeed jobs, social profiles and property listings.",
+  "description": "Tapline MCP gives AI agents read-only access to public data from YouTube, Google Maps, LinkedIn, Indeed, Instagram, TikTok, X (Twitter), Facebook, Pinterest, Zillow, Airbnb and Expedia. Each result is structured JSON, so the agent does not parse HTML. The server has four tools: search_endpoints finds an endpoint by keyword, get_endpoint shows its parameters, call_endpoint fetches the data, and read_more returns the rest of a long result. The hosted server uses Streamable HTTP and takes a Tapline API key as a Bearer token.",
+  "kind": "mcp",
+  "vendor": "Partner",
+  "categories": "Web",
+  "license": {
+    "name": "Tapline Terms of Service",
+    "url": "https://tapline.sh/terms"
+  },
+  "icon": "https://tapline.sh/brand/tapline-icon-square-256.png",
+  "externalDocumentation": {
+    "title": "Tapline MCP Docs",
+    "url": "https://tapline.sh/docs/mcp"
+  },
+  "remote": "https://api.tapline.sh/mcp",
+  "remoteType": "streamable-http",
+  "visibility": "true",
+  "tags": [
+    "youtube-transcripts",
+    "google-maps",
+    "job-postings",
+    "social-media",
+    "real-estate",
+    "web-data",
+    "structured-data"
+  ],
+  "useCases": [
+    {
+      "name": "Video research",
+      "description": "Get the transcript, details and comments of a YouTube video, or the videos of a channel, and summarize or index them."
+    },
+    {
+      "name": "Local business research",
+      "description": "Search Google Maps places and read their details and reviews, for example to group customer complaints by topic."
+    },
+    {
+      "name": "Hiring signals",
+      "description": "Search LinkedIn and Indeed job postings by title and location, and list the companies that are hiring."
+    },
+    {
+      "name": "Social media monitoring",
+      "description": "Read public profiles and posts from Instagram, TikTok, X (Twitter), Facebook and Pinterest."
+    },
+    {
+      "name": "Property and travel data",
+      "description": "Get Zillow property details and price history, and Airbnb and Expedia listings with prices and ratings."
+    }
+  ],
+  "securitySchemes": {
+    "taplineBearerAuth": {
+      "type": "http",
+      "description": "Authenticate with your Tapline API key as a Bearer token.",
+      "scheme": "bearer",
+      "bearerFormat": "Tapline API key"
+    }
+  },
+  "versionName": "original",
+  "supportContactInfo": {
+    "name": "Tapline Support",
+    "email": "hello@tapline.sh"
+  },
+  "customProperties": { "x-ms-preview": false }
+}
