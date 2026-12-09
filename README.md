@@ -26,6 +26,31 @@ Becoming an official partner and being featured on the Azure MCP discovery page 
 
 We are actively looking for partners to expand Azure's remote MCP server ecosystem. If you're interested in connecting with our business team to explore becoming an officially featured partner, please feel free to create a Pull Request (PR) in this repository. We will review your PR and get in contact with you to discuss the approval process.
 
+### Submitting authentication metadata
+
+Add your server's JSON file to [`partners/servers`](partners/servers). All partner submissions are validated against [`partners/server-schema.json`](partners/server-schema.json).
+
+`authSchemas` accepts `OAuth2`, `UserEntraToken`, `AgentOnBehalfOfUser`, `ManagedIdentity`, `AgentIdentity`, and `OAuth2ClientCredentials`. Include only the methods your server supports.
+
+For client credentials authentication, declare `OAuth2ClientCredentials` in `authSchemas` and add the OAuth 2.0 flow details under `securitySchemes`:
+
+```json
+{
+  "authSchemas": ["OAuth2ClientCredentials"],
+  "securitySchemes": {
+    "oauth": {
+      "type": "oauth2",
+      "description": "OAuth 2.0 client credentials flow.",
+      "flows": ["clientCredentials"],
+      "tokenUrl": "https://example.com/oauth/token",
+      "scopes": ["example.read"]
+    }
+  }
+}
+```
+
+The `OAuth2ClientCredentials` value is case-sensitive. Its OAuth 2.0 security scheme must include `clientCredentials` in `flows`, a `tokenUrl`, and `scopes` (which may be empty). The token URL and scopes describe the provider configuration; the customer supplies the client ID and client secret when creating the connection. `authorizationUrl` and `refreshUrl` do not apply to this flow.
+
 ## 3. Integration with Azure AI Gateway (Azure API Management)
 
 Azure API Management serves as your robust AI Gateway, providing comprehensive support for Model Context Protocol (MCP) servers. It's a critical component for managing and securing your remote MCP server deployments.
