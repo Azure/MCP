@@ -61,8 +61,7 @@
             "refreshUrl": "https://login.microsoftonline.com/organizations/oauth2/v2.0/token",
             "scopes": [
                 "https://mcp.svc.cloud.microsoft/admin/MCP.Server.Access",
-                "https://mcp.svc.cloud.microsoft/admin/User.Read",
-                "https://mcp.svc.cloud.microsoft/admin/EntitlementMgmt-SubjectAccess.ReadWrite"
+                "https://mcp.svc.cloud.microsoft/admin/User.Read"
             ],
             "flows": ["authorizationCode"]
         }
