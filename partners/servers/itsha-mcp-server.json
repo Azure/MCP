@@ -1,0 +1,68 @@
+{
+  "name": "itsha-mcp-server",
+  "title": "Itsha",
+  "summary": "Read, add and update to-do lists, reminders, notes, planners and trackers in an Itsha workspace through natural language.",
+  "description": "Itsha is a life workspace: Spaces that hold to-do and shopping lists, reminders, notes, planners, habit and budget trackers, documents and flowcharts, on web, iOS and Android. Its hosted Model Context Protocol server lets an agent read, add and update the signed-in person's own content through OAuth. Changes sync to Itsha, and connected apps never delete. Works with a free Itsha account.",
+  "kind": "mcp",
+  "packages": [],
+  "license": {
+    "name": "Itsha Terms of Service",
+    "url": "https://itsha.com/legal/terms"
+  },
+  "icon": "https://itsha.com/itsha-icon-512.png",
+  "externalDocumentation": {
+    "title": "Itsha MCP documentation",
+    "url": "https://itsha.com/mcp/docs"
+  },
+  "useCases": [
+    {
+      "name": "Tasks and lists",
+      "description": "Read to-do and shopping lists, add tasks and mark items done from an agent."
+    },
+    {
+      "name": "Reminders and planning",
+      "description": "Check which reminders and planner items are due and add new ones."
+    },
+    {
+      "name": "Notes and trackers",
+      "description": "Read and update notes, documents, and habit and budget trackers in the person's Spaces."
+    }
+  ],
+  "tags": [
+    "Productivity",
+    "Tasks",
+    "Notes",
+    "Reminders"
+  ],
+  "vendor": "Partner",
+  "visibility": "true",
+  "categories": "Productivity",
+  "remote": "https://itsha.com/mcp",
+  "remoteType": "streamable-http",
+  "securitySchemes": {
+    "itshaMcpOAuth": {
+      "type": "oauth2",
+      "description": "Sign in with an Itsha account using OAuth 2.1 authorization code flow with PKCE S256 and dynamic client registration.",
+      "flows": [
+        "authorizationCode"
+      ],
+      "authorizationUrl": "https://itsha.com/oauth/authorize",
+      "tokenUrl": "https://itsha.com/oauth/token",
+      "refreshUrl": "https://itsha.com/oauth/token",
+      "scopes": [
+        "itsha.read",
+        "itsha.write",
+        "offline_access"
+      ]
+    }
+  },
+  "versionName": "original",
+  "supportContactInfo": {
+    "name": "Itsha Support",
+    "email": "support@itsha.com",
+    "url": "https://itsha.com/mcp/docs"
+  },
+  "customProperties": {
+    "x-ms-preview": false
+  }
+}
