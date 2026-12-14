@@ -1,8 +1,8 @@
 {
     "name": "neo4j-mcp-server",
     "title": "Neo4j",
-    "summary": "Neo4j is a graph database management system that uses graph structures for semantic queries with nodes, edges, and properties.",
-    "description": "Neo4j is a highly scalable, native graph database that leverages data relationships as first-class entities. It is designed to handle large-scale graph data and provides a powerful query language called Cypher for traversing and manipulating graph structures. Neo4j is widely used in various applications, including social networks, recommendation engines, fraud detection, and knowledge graphs.",
+    "summary": "Connect AI agents to Neo4j Aura graph databases to inspect graph schemas and run Cypher queries over MCP.",
+    "description": "The Neo4j MCP server connects AI agents to Neo4j Aura graph databases over Streamable HTTP. Agents can inspect graph schemas (get-schema) and run read or write Cypher queries (read-cypher, write-cypher) for knowledge graphs, GraphRAG, recommendation engines, and fraud detection. Connect by supplying your Aura instance ID (https://{instance-id}.mcp-instances.neo4j.io) and authenticating with HTTP Basic Auth using your Neo4j Aura database username and password (supported on Professional and Business Critical tiers).",
     "kind": "mcp",
     "license": {
         "name": "Neo4j",
@@ -19,31 +19,33 @@
     },
     "useCases": [
         {
-            "name": "Social Network Analysis",
-            "description": "Neo4j can be used to analyze social networks, identifying relationships and patterns among users, communities, and interactions."
+            "name": "Knowledge Graphs & GraphRAG",
+            "description": "Build and query knowledge graphs that ground AI agents with structured multi-hop relationships between concepts, entities, and data points."
         },
         {
             "name": "Recommendation Engines",
-            "description": "Neo4j can power recommendation engines by analyzing user behavior and preferences to suggest relevant products or content."
+            "description": "Power recommendation engines by analyzing user behavior, preferences, and graph relationships to suggest relevant products or content."
         },
         {
             "name": "Fraud Detection",
-            "description": "Neo4j can help detect fraudulent activities by analyzing transaction patterns and relationships between entities."
+            "description": "Detect fraudulent activities by analyzing transaction patterns, rings, and hidden relationships between entities."
         },
         {
-            "name": "Knowledge Graphs",
-            "description": "Neo4j can be used to build knowledge graphs that represent complex relationships between concepts, entities, and data points."
+            "name": "Social Network Analysis",
+            "description": "Analyze social networks to identify relationships, communities, influence, and interaction patterns."
         }
     ],
     "tags": [
         "graph database",
         "neo4j",
+        "neo4j aura",
         "cypher",
+        "graphrag",
         "data relationships",
-        "social network analysis",
+        "knowledge graphs",
         "recommendation engines",
         "fraud detection",
-        "knowledge graphs"
+        "social network analysis"
     ],
     "vendor": "Partner",
     "visibility": "public",
@@ -52,34 +54,22 @@
     "securitySchemes": {
         "basicAuth": {
             "type": "http",
-            "description": "Basic authentication using username and password.",
+            "description": "Basic authentication using your Neo4j Aura database username and password (available on Professional and Business Critical tiers).",
             "scheme": "basic"
-        },
-        "neo4j-oauth2": {
-            "type": "oauth2",
-            "description": "OAuth 2.0 authentication for secure access.",
-            "flows": [
-                "authorizationCode"
-            ],
-            "tokenUrl": "https://api.neo4j.io/oauth/token",
-            "scopes": [
-                "read",
-                "write"
-            ]
         }
     },
     "packages": [],
     "versionName": "original",
     "versionTitle": "1",
-    "remote": "https://<INSTANCE_ID>.mcp-instances.neo4j.io",
+    "remote": "https://{instance-id}.mcp-instances.neo4j.io",
     "remoteType": "streamable-http",
     "supportContact": "https://support.neo4j.com/",
     "supportContactInfo": {
-      "name": "Neo4j Support",
-      "email": "support@neo4j.com",
-      "url": "https://support.neo4j.com/"
+        "name": "Neo4j Support",
+        "email": "support@neo4j.com",
+        "url": "https://support.neo4j.com/"
     },
     "customProperties": {
-      "x-ms-preview": false
+        "x-ms-preview": false
     }
-  }
+}
