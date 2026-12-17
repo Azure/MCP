@@ -1,8 +1,8 @@
 {
   "name": "empiriolabs-mcp-server",
   "title": "EmpirioLabs AI MCP",
-  "summary": "EmpirioLabs AI catalog as MCP tools: chat, image, video, speech, music and 3D generation, web search, batches and async jobs.",
-  "description": "EmpirioLabs AI MCP gives AI agents the EmpirioLabs AI platform as tools: chat and reasoning models, image, video, speech, music and 3D generation, web search with citations, batches and async jobs, and GPU Cloud instances and hosted agents. The hosted server uses Streamable HTTP. Users sign in with an EmpirioLabs AI account through OAuth 2.1 (dynamic client registration and PKCE) or send an API key as a Bearer token, and usage is billed to that account. Tool calls send prompts, files and parameters to EmpirioLabs AI.",
+  "summary": "EmpirioLabs AI catalog as MCP tools: chat, reasoning, image, video, speech, music, 3D, OCR, embeddings, reranking, web search, batches, GPU Cloud, and hosted agents.",
+  "description": "EmpirioLabs AI MCP exposes the live EmpirioLabs AI platform to AI agents over remote Streamable HTTP, with nothing to install. Call chat and reasoning models, decision, embedding, reranking, and document OCR models, image, video, audio, speech, music, 3D, and transcription, Effects and Compose media workflows, web search and research with citations, async jobs, and batches, plus GPU Cloud instances, hosted agents, and account usage, all through one catalog. Agents can inspect available models, parameters, and published prices before running a call. Sign in with an EmpirioLabs AI account using OAuth 2.1 (dynamic client registration and PKCE) or send an API key as a Bearer token; usage bills to that account balance, and prepaid credit packs are also available on Microsoft Marketplace. Tool calls send prompts, files, and parameters to EmpirioLabs AI.",
   "kind": "mcp",
   "license": {
     "name": "EmpirioLabs AI Terms of Service",
@@ -13,21 +13,59 @@
     "title": "EmpirioLabs AI MCP server",
     "url": "https://docs.empiriolabs.ai/mcp"
   },
+  "repository": {
+    "url": "https://github.com/EmpirioLabs-AI/mcp",
+    "source": "/"
+  },
   "remote": "https://mcp.empiriolabs.ai/mcp",
   "remoteType": "streamable-http",
   "useCases": [
     {
-      "name": "Media generation",
-      "description": "Generate images, video, speech, music and 3D assets with the model of your choice and get the results back as files."
+      "name": "Model access and reasoning",
+      "description": "Run chat, reasoning, and decision models from the live catalog, compare options, and inspect model details, parameters, and published prices."
     },
     {
-      "name": "Model access",
-      "description": "Run chat and reasoning models from the live catalog, compare options, and look up model details and prices."
+      "name": "Image, video, audio, and 3D generation",
+      "description": "Generate images, video, speech, music, audio, and 3D assets, or transcribe audio and video, and retrieve results back as files."
     },
     {
-      "name": "Grounded research",
-      "description": "Search the web with citations and summarize the results with a model in the same agent session."
+      "name": "Document OCR, embeddings, and reranking",
+      "description": "Extract text and structure from documents, generate vector embeddings, and rerank search results inside agent workflows."
+    },
+    {
+      "name": "Grounded web search and research",
+      "description": "Search the web with citations and synthesize findings with a model in the same agent session."
+    },
+    {
+      "name": "Effects, Compose, and batch pipelines",
+      "description": "Trigger reusable Effects and Compose media workflows, submit batch workloads, and poll or manage async jobs."
+    },
+    {
+      "name": "GPU Cloud and hosted agents",
+      "description": "Launch and manage GPU Cloud instances, interact with hosted agents, and check account usage and balance."
     }
+  ],
+  "tags": [
+    "MCP",
+    "AI",
+    "LLM",
+    "inference",
+    "chat",
+    "reasoning",
+    "image generation",
+    "video generation",
+    "speech",
+    "music",
+    "transcription",
+    "3D",
+    "OCR",
+    "embeddings",
+    "reranking",
+    "web search",
+    "batch API",
+    "GPU Cloud",
+    "AI agents",
+    "OAuth2"
   ],
   "vendor": "Partner",
   "visibility": "true",
