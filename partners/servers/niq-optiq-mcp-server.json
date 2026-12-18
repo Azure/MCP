@@ -33,14 +33,15 @@
     "niqoptiqmcpOauth": {
       "type": "oauth2",
       "description": "OAuth 2.0 authorization code flow with PKCE for delegated user authentication.",
-      "authorizationUrl": "https://login.identity.nielseniq.com/oauth2/default/v1/authorize",
-      "tokenUrl": "https://login.identity.nielseniq.com/oauth2/default/v1/token",
-      "refreshUrl": "https://login.identity.nielseniq.com/oauth2/default/v1/token",
+      "authorizationUrl": "https://niqlogin.identity.nielseniq.com/as/authorize",
+      "tokenUrl": "https://niqlogin.identity.nielseniq.com/as/token",
+      "refreshUrl": "https://niqlogin.identity.nielseniq.com/as/token",
       "scopes": [
         "offline_access",
         "openid",
         "profile",
-        "email"
+        "email",
+        "432094a6-cb1a-43fd-bbc0-0c48c0472ec2.access"
       ],
       "flows": [
         "authorizationCode"
